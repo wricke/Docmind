@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DocuMind - AI 文献汇报笔记助手</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <span class="logo-icon">📄</span>
+                <span>DocuMind</span>
+            </div>
+            <span class="subtitle">AI 文献汇报笔记助手</span>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <ul class="nav-items">
+                <li>
+                    <a href="#home" class="nav-item active" data-page="homePage">
+                        <span class="nav-icon">🏠</span>
+                        <span>首页</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#upload" class="nav-item" data-page="uploadPage">
+                        <span class="nav-icon">📤</span>
+                        <span>上传解析</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#structure" class="nav-item" data-page="structurePage">
+                        <span class="nav-icon">📊</span>
+                        <span>文档结构</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#notes" class="nav-item" data-page="notesPage">
+                        <span class="nav-icon">📝</span>
+                        <span>学习笔记</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#cards" class="nav-item" data-page="cardsPage">
+                        <span class="nav-icon">🃏</span>
+                        <span>复习卡片</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#outline" class="nav-item" data-page="outlinePage">
+                        <span class="nav-icon">📋</span>
+                        <span>汇报提纲</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#export" class="nav-item" data-page="exportPage">
+                        <span class="nav-icon">📥</span>
+                        <span>导出</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="sidebar-footer">
+            <button class="login-btn"><span class="nav-icon">👤</span>登录</button>
+        </div>
+    </aside>
+
+    <button class="theme-toggle-btn" id="theme-toggle">
+    <span class="theme-icon">🌙</span>
+    <span>深色模式</span>
+</button>
+
+<main class="main-content">
+        <section id="homePage" class="page-section active">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1>让文献学习<br><span class="highlight">更高效</span></h1>
+                    <p>将英文论文、扫描资料、教材截图智能转化为结构清晰的中文学习笔记，助力组会汇报与知识复习</p>
+                    <div class="hero-buttons">
+                        <button class="primary-btn" onclick="showPage('uploadPage')">开始使用</button>
+                        <button class="secondary-btn">了解更多</button>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-icon">📈</span>
+                            <div class="stat-content">
+                                <span class="stat-value">98%</span>
+                                <span class="stat-label">解析准确率</span>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-icon">⏱️</span>
+                            <div class="stat-content">
+                                <span class="stat-value">30s</span>
+                                <span class="stat-label">平均处理时间</span>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-icon">📁</span>
+                            <div class="stat-content">
+                                <span class="stat-value">6+</span>
+                                <span class="stat-label">支持格式</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="features">
+                <div class="section-header">
+                    <h2>产品能力</h2>
+                    <p>全方位的文献学习辅助功能</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <span class="feature-icon">🧩</span>
+                        <h3>智能结构解析</h3>
+                        <p>自动识别文档章节、段落关系，构建知识图谱，快速把握文章脉络。</p>
+                    </div>
+                    <div class="feature-card">
+                        <span class="feature-icon">🌐</span>
+                        <h3>中英文翻译</h3>
+                        <p>精准翻译专业术语，保留学术严谨性，帮助理解原文语义。</p>
+                    </div>
+                    <div class="feature-card">
+                        <span class="feature-icon">💡</span>
+                        <h3>知识提炼</h3>
+                        <p>提取核心知识点，生成结构化笔记，助力高效复习与汇报。</p>
+                    </div>
+                    <div class="feature-card">
+                        <span class="feature-icon">📋</span>
+                        <h3>汇报提纲</h3>
+                        <p>自动生成汇报提纲，快速组织汇报内容，提升表达效率。</p>
+                    </div>
+                    <div class="feature-card">
+                        <span class="feature-icon">🃏</span>
+                        <h3>复习卡片</h3>
+                        <p>生成问答式复习卡片，强化记忆效果，巩固学习成果。</p>
+                    </div>
+                    <div class="feature-card">
+                        <span class="feature-icon">📥</span>
+                        <h3>多格式导出</h3>
+                        <p>支持 Markdown、PDF、PPT 等多种格式导出，方便分享使用。</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="workflow">
+                <h2>工作流程</h2>
+                <div class="workflow-steps">
+                    <div class="workflow-step">
+                        <div class="step-number">1</div>
+                        <h4>上传文档</h4>
+                        <p>选择需要处理的学习资料</p>
+                    </div>
+                    <span class="workflow-arrow">→</span>
+                    <div class="workflow-step">
+                        <div class="step-number">2</div>
+                        <h4>智能解析</h4>
+                        <p>AI 分析文档结构与内容</p>
+                    </div>
+                    <span class="workflow-arrow">→</span>
+                    <div class="workflow-step">
+                        <div class="step-number">3</div>
+                        <h4>生成笔记</h4>
+                        <p>自动生成结构化学习笔记</p>
+                    </div>
+                    <span class="workflow-arrow">→</span>
+                    <div class="workflow-step">
+                        <div class="step-number">4</div>
+                        <h4>导出使用</h4>
+                        <p>多种格式导出汇报材料</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="uploadPage" class="page-section">
+            <div class="section-header">
+                <h1>上传解析</h1>
+                <p>支持多种格式的学习资料上传，AI 将自动解析文档内容</p>
+            </div>
+            
+            <div class="upload-container">
+                <div class="upload-area" id="upload-area">
+                    <span class="upload-icon">📁</span>
+                    <h3>拖拽文件到此处</h3>
+                    <p>支持 PDF、图片、Word、PPT 等格式，单个文件不超过 50MB</p>
+                    <div class="upload-buttons">
+                        <button class="upload-btn">选择文件</button>
+                        <button class="sample-btn" onclick="loadSamplePaper()">上传示例论文</button>
+                    </div>
+                    <input type="file" id="file-input" class="file-input" multiple>
+                </div>
+            </div>
+
+            <div class="file-cards-container" id="file-cards-container" style="display: none;">
+                <div class="file-card" id="file-card">
+                    <div class="card-left">
+                        <span class="file-icon">📄</span>
+                        <div class="file-info">
+                            <h4 id="file-name">Attention_is_All_You_Need.pdf</h4>
+                            <div class="file-meta">
+                                <span class="meta-item"><span>📑</span><span id="file-type">English Research Paper</span></span>
+                                <span class="meta-item"><span>📖</span><span id="file-pages">15 pages</span></span>
+                                <span class="meta-item"><span>🌐</span><span id="file-lang">English</span></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-right">
+                        <div class="status-badge" id="file-status">等待解析</div>
+                        <button class="parse-btn" id="parse-btn" onclick="startParsing()">开始智能解析</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="parse-progress-container" id="parse-progress-container" style="display: none;">
+                <div class="progress-header">
+                    <h3>智能解析进度</h3>
+                    <div class="progress-timer" id="progress-timer">00:00</div>
+                </div>
+                <div class="progress-timeline">
+                    <div class="progress-step">
+                        <div class="step-circle">📄</div>
+                        <div class="step-content">
+                            <h4>文档预处理</h4>
+                            <p>识别 PDF、扫描页、版面结构</p>
+                            <div class="step-status" id="step1-status">等待中</div>
+                        </div>
+                    </div>
+                    <div class="progress-step">
+                        <div class="step-circle">🔍</div>
+                        <div class="step-content">
+                            <h4>OCR 与文本抽取</h4>
+                            <p>提取正文、标题、表格和图注</p>
+                            <div class="step-status" id="step2-status">等待中</div>
+                        </div>
+                    </div>
+                    <div class="progress-step">
+                        <div class="step-circle">🧩</div>
+                        <div class="step-content">
+                            <h4>结构重建</h4>
+                            <p>恢复标题层级、段落顺序和章节结构</p>
+                            <div class="step-status" id="step3-status">等待中</div>
+                        </div>
+                    </div>
+                    <div class="progress-step">
+                        <div class="step-circle">🧠</div>
+                        <div class="step-content">
+                            <h4>语义理解</h4>
+                            <p>识别研究背景、问题、方法、实验结果和结论</p>
+                            <div class="step-status" id="step4-status">等待中</div>
+                        </div>
+                    </div>
+                    <div class="progress-step">
+                        <div class="step-circle">✨</div>
+                        <div class="step-content">
+                            <h4>学习材料生成</h4>
+                            <p>生成中文笔记、知识点和复习卡片</p>
+                            <div class="step-status" id="step5-status">等待中</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                    <div class="progress-percentage" id="progress-percentage">0%</div>
+                </div>
+            </div>
+
+            <div class="parse-complete-container" id="parse-complete-container" style="display: none;">
+                <span class="complete-icon">✅</span>
+                <h3>解析已完成</h3>
+                <p>AI 已完成文档解析，生成了学习笔记、复习卡片和汇报提纲</p>
+                <div class="complete-buttons">
+                    <button class="primary-btn" onclick="showPage('structurePage')">查看文档结构</button>
+                    <button class="secondary-btn" onclick="showPage('notesPage')">查看学习笔记</button>
+                    <button class="secondary-btn" onclick="showPage('cardsPage')">查看复习卡片</button>
+                </div>
+            </div>
+
+            <div class="supported-formats">
+                <h3>支持的文件格式</h3>
+                <div class="formats-grid">
+                    <div class="format-item"><span>📄</span><span>PDF 论文</span></div>
+                    <div class="format-item"><span>📷</span><span>扫描版 PDF</span></div>
+                    <div class="format-item"><span>📊</span><span>课程课件</span></div>
+                    <div class="format-item"><span>🖼️</span><span>教材截图</span></div>
+                    <div class="format-item"><span>📝</span><span>Word 文档</span></div>
+                    <div class="format-item"><span>📓</span><span>Markdown 文档</span></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="structurePage" class="page-section">
+            <div class="section-header">
+                <h1>文档结构</h1>
+                <p>AI 自动识别并解析文档的章节结构</p>
+            </div>
+
+            <div class="empty-state" id="structure-empty" style="display: none;">
+                <span class="empty-icon">📄</span>
+                <h3>暂无解析结果</h3>
+                <p>请先上传并解析一篇论文，然后查看文档结构</p>
+                <button class="primary-btn" onclick="showPage('uploadPage')">前往上传解析</button>
+            </div>
+
+            <div class="structure-content" id="structure-content" style="display: none;">
+                <div class="paper-info">
+                    <h2>论文标题：Attention Is All You Need</h2>
+                    <p class="authors">作者：Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Łukasz Kaiser, Illia Polosukhin</p>
+                    <div class="tags">
+                        <span class="tag">Natural Language Processing / Transformer</span>
+                        <span class="tag">Transformer</span>
+                        <span class="tag">Self-Attention</span>
+                        <span class="tag">Multi-Head Attention</span>
+                        <span class="tag">Machine Translation</span>
+                    </div>
+                </div>
+
+                <div class="abstract-section">
+                    <h3>摘要概览</h3>
+                    <p>本文提出了一种全新的序列建模架构——Transformer，完全基于注意力机制，摒弃了传统的循环和卷积结构。通过在机器翻译任务上的实验验证，Transformer在保持翻译质量的同时，显著提升了训练效率和并行计算能力，为NLP领域带来了革命性的突破。</p>
+                </div>
+
+                <div class="chapters-section">
+                    <h3>章节目录</h3>
+                    <ul class="chapters-list">
+                        <li><span class="chapter-number">1</span> Introduction</li>
+                        <li><span class="chapter-number">2</span> Background</li>
+                        <li><span class="chapter-number">3</span> Model Architecture</li>
+                        <li><span class="chapter-number">4</span> Experiments</li>
+                        <li><span class="chapter-number">5</span> Results</li>
+                        <li><span class="chapter-number">6</span> Conclusion</li>
+                    </ul>
+                </div>
+
+                <div class="tables-section">
+                    <h3>主要表格</h3>
+                    <ul class="tables-list">
+                        <li><strong>Table 1：</strong>机器翻译任务中的模型性能对比</li>
+                        <li><strong>Table 2：</strong>模型训练成本与参数规模比较</li>
+                        <li><strong>Table 3：</strong>不同注意力机制的消融实验结果</li>
+                    </ul>
+                </div>
+
+                <div class="figures-section">
+                    <h3>主要图表</h3>
+                    <ul class="figures-list">
+                        <li><strong>Figure 1：</strong>Transformer 模型整体结构</li>
+                        <li><strong>Figure 2：</strong>Scaled Dot-Product Attention 结构</li>
+                        <li><strong>Figure 3：</strong>Multi-Head Attention 结构</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="notesPage" class="page-section">
+            <div class="section-header">
+                <h1>学习笔记</h1>
+                <p>AI 为您生成的结构化学习笔记</p>
+            </div>
+
+            <div class="empty-state" id="notes-empty" style="display: none;">
+                <span class="empty-icon">📝</span>
+                <h3>暂无学习笔记</h3>
+                <p>请先上传并解析一篇论文，然后生成学习笔记</p>
+                <button class="primary-btn" onclick="showPage('uploadPage')">前往上传解析</button>
+            </div>
+
+            <div class="notes-content-full" id="notes-content-full" style="display: none;">
+                <div class="notes-toolbar">
+                    <button class="toolbar-btn active" id="notes-brief">简洁版</button>
+                    <button class="toolbar-btn" id="notes-detailed">详细版</button>
+                    <div class="toolbar-actions">
+                        <button class="action-btn" id="copy-notes-btn"><span>📋</span> 复制</button>
+                        <button class="action-btn" id="download-notes-btn"><span>📥</span> 导出</button>
+                    </div>
+                </div>
+
+                <div class="markdown-preview" id="notes-content-brief">
+                    <h1>文献汇报笔记</h1>
+                    <h2>1. 论文基本信息</h2>
+                    <ul>
+                        <li>标题：Attention Is All You Need</li>
+                        <li>作者：Ashish Vaswani et al.</li>
+                        <li>研究领域：自然语言处理 / Transformer</li>
+                        <li>关键词：Transformer、自注意力机制、多头注意力、机器翻译</li>
+                    </ul>
+                    <h2>2. 研究背景</h2>
+                    <p>传统序列建模依赖RNN/CNN，存在长距离依赖建模困难和并行计算效率低的问题。</p>
+                    <h2>3. 核心问题</h2>
+                    <p>如何在不依赖循环和卷积结构的情况下，高效建模序列依赖关系？</p>
+                    <h2>4. 方法思路</h2>
+                    <p>提出Transformer架构，使用自注意力机制直接建模序列中任意位置关系，配合位置编码和多头注意力提升表达能力。</p>
+                    <h2>5. 主要结论</h2>
+                    <p>Transformer在机器翻译任务上取得SOTA效果，训练效率显著提升，开启了NLP预训练模型时代。</p>
+                </div>
+
+                <div class="markdown-preview" id="notes-content-detailed" style="display: none;">
+                    <h1>文献汇报笔记</h1>
+                    <h2>1. 论文基本信息</h2>
+                    <ul>
+                        <li>标题：Attention Is All You Need</li>
+                        <li>作者：Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Łukasz Kaiser, Illia Polosukhin</li>
+                        <li>研究领域：自然语言处理 / Transformer</li>
+                        <li>关键词：Transformer、自注意力机制、多头注意力、机器翻译、并行计算</li>
+                    </ul>
+                    <h2>2. 研究背景</h2>
+                    <p>序列建模是自然语言处理的核心问题，传统方法主要依赖循环神经网络（RNN）和卷积神经网络（CNN）。然而，RNN存在梯度消失问题，难以建模长距离依赖关系；CNN虽然可以并行计算，但对长序列的处理效率较低。论文指出，这些架构在处理长文本序列时存在根本性的效率瓶颈。</p>
+                    <h2>3. 核心问题</h2>
+                    <p>论文试图解决的核心问题是：如何在不依赖循环结构和卷积结构的情况下，高效地建模序列中任意两个位置之间的依赖关系，并实现有效的并行计算。</p>
+                    <h2>4. 方法思路</h2>
+                    <p>Transformer的核心创新在于使用自注意力机制（Self-Attention）替代循环结构。自注意力机制允许模型在处理每个位置时，同时关注序列中的所有位置，从而直接捕获长距离依赖。配合多头注意力（Multi-Head Attention），模型可以在不同表示子空间中学习多种语义关系。位置编码（Positional Encoding）用于弥补模型缺少的序列位置信息。整体采用Encoder-Decoder架构，编码器处理输入序列，解码器生成输出序列。</p>
+                    <h2>5. 实验设计</h2>
+                    <p>论文在WMT 2014英语到德语和英语到法语的机器翻译任务上进行了实验。对比了多种基线模型，包括基于RNN的Seq2Seq模型和CNN模型。使用BLEU分数作为评价指标。</p>
+                    <h2>6. 主要结论</h2>
+                    <p>实验结果表明，Transformer在两个翻译任务上均取得了最优的BLEU分数。更重要的是，Transformer的训练速度显著快于传统模型，证明了其并行计算的优势。这一成果直接推动了后续BERT、GPT等预训练模型的发展。</p>
+                    <h2>7. 创新点</h2>
+                    <ol>
+                        <li>首次提出纯注意力机制的序列建模架构</li>
+                        <li>多头注意力机制增强模型表达能力</li>
+                        <li>位置编码保留序列顺序信息</li>
+                        <li>大幅提升训练效率和并行计算能力</li>
+                    </ol>
+                    <h2>8. 不足与局限</h2>
+                    <p>Transformer存在以下局限性：1）计算复杂度随序列长度平方增长，处理超长文本效率较低；2）对低频词和罕见模式的建模能力有限；3）依赖大量训练数据和计算资源；4）在低资源语言任务上表现不佳。</p>
+                    <h2>9. 汇报启发</h2>
+                    <p>从课程汇报角度，可重点讲解自注意力机制的原理和Transformer架构的创新之处。从研究角度，可讨论后续改进方向，如稀疏注意力、线性复杂度Transformer等。</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="cardsPage" class="page-section">
+            <div class="section-header">
+                <h1>复习卡片</h1>
+                <p>AI 为您生成的问答式复习卡片</p>
+            </div>
+
+            <div class="empty-state" id="cards-empty" style="display: none;">
+                <span class="empty-icon">🃏</span>
+                <h3>暂无复习卡片</h3>
+                <p>请先上传并解析一篇论文，然后生成复习卡片</p>
+                <button class="primary-btn" onclick="showPage('uploadPage')">前往上传解析</button>
+            </div>
+
+            <div class="cards-content" id="cards-content" style="display: none;">
+                <div class="cards-toolbar">
+                    <div class="cards-count">共 6 张卡片</div>
+                    <button class="export-cards-btn" id="download-cards-btn">
+                        <span class="btn-icon">📥</span>
+                        <span>导出复习卡片</span>
+                    </button>
+                </div>
+                <div class="flashcards-grid">
+                    <div class="flashcard">
+                        <div class="card-question">
+                            <h4>Transformer 为什么不再依赖 RNN 或 CNN？</h4>
+                            <span class="card-toggle-icon">⌄</span>
+                        </div>
+                        <p class="card-hint-text">点击查看答案</p>
+                        <div class="card-answer">
+                            <div class="answer-label">💡 答案</div>
+                            <p>因为 Transformer 使用自注意力机制直接建模序列中任意两个位置之间的关系，从而提高并行计算能力，并减少长距离依赖建模困难。</p>
+                            <div class="card-meta">
+                                <span class="source-tag">📚 来自第 3 章 Model Architecture</span>
+                                <span class="difficulty-tag">⭐ 中等</span>
+                                <span class="type-tag">🔬 模型结构</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flashcard">
+                        <div class="card-question">
+                            <h4>Multi-Head Attention 的作用是什么？</h4>
+                            <span class="card-toggle-icon">⌄</span>
+                        </div>
+                        <p class="card-hint-text">点击查看答案</p>
+                        <div class="card-answer">
+                            <div class="answer-label">💡 答案</div>
+                            <p>它允许模型在不同表示子空间中并行关注不同的信息，从而增强模型的表达能力。</p>
+                            <div class="card-meta">
+                                <span class="source-tag">📚 来自第 3.2 章 Attention</span>
+                                <span class="difficulty-tag">⭐ 基础</span>
+                                <span class="type-tag">🔬 核心概念</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flashcard">
+                        <div class="card-question">
+                            <h4>为什么需要 Positional Encoding？</h4>
+                            <span class="card-toggle-icon">⌄</span>
+                        </div>
+                        <p class="card-hint-text">点击查看答案</p>
+                        <div class="card-answer">
+                            <div class="answer-label">💡 答案</div>
+                            <p>因为自注意力机制是位置无关的，需要通过位置编码向模型注入序列的顺序信息，让模型知道词的位置关系。</p>
+                            <div class="card-meta">
+                                <span class="source-tag">📚 来自第 3.5 章 Positional Encoding</span>
+                                <span class="difficulty-tag">⭐ 基础</span>
+                                <span class="type-tag">🔬 核心概念</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flashcard">
+                        <div class="card-question">
+                            <h4>Transformer 的 Encoder 和 Decoder 各自负责什么？</h4>
+                            <span class="card-toggle-icon">⌄</span>
+                        </div>
+                        <p class="card-hint-text">点击查看答案</p>
+                        <div class="card-answer">
+                            <div class="answer-label">💡 答案</div>
+                            <p>Encoder 负责对输入序列进行编码，提取语义表示；Decoder 负责根据编码器的输出和已生成的序列，自回归地生成输出序列。</p>
+                            <div class="card-meta">
+                                <span class="source-tag">📚 来自第 3 章 Model Architecture</span>
+                                <span class="difficulty-tag">⭐ 中等</span>
+                                <span class="type-tag">🔬 模型结构</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flashcard">
+                        <div class="card-question">
+                            <h4>Transformer 的主要创新点是什么？</h4>
+                            <span class="card-toggle-icon">⌄</span>
+                        </div>
+                        <p class="card-hint-text">点击查看答案</p>
+                        <div class="card-answer">
+                            <div class="answer-label">💡 答案</div>
+                            <p>主要创新在于完全基于注意力机制构建序列模型，摒弃了传统的循环和卷积结构，实现了更高的并行计算效率和更好的长距离依赖建模能力。</p>
+                            <div class="card-meta">
+                                <span class="source-tag">📚 来自第 1 章 Introduction</span>
+                                <span class="difficulty-tag">⭐ 中等</span>
+                                <span class="type-tag">🔬 创新点</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flashcard">
+                        <div class="card-question">
+                            <h4>Transformer 有哪些局限性？</h4>
+                            <span class="card-toggle-icon">⌄</span>
+                        </div>
+                        <p class="card-hint-text">点击查看答案</p>
+                        <div class="card-answer">
+                            <div class="answer-label">💡 答案</div>
+                            <p>主要局限包括：计算复杂度随序列长度平方增长、对长文本处理效率低、依赖大量训练数据和计算资源、在低资源任务上表现不佳。</p>
+                            <div class="card-meta">
+                                <span class="source-tag">📚 来自第 6 章 Conclusion</span>
+                                <span class="difficulty-tag">⭐ 进阶</span>
+                                <span class="type-tag">🔬 不足与局限</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="outlinePage" class="page-section">
+            <div class="section-header">
+                <h1>汇报提纲</h1>
+                <p>AI 为您生成的文献汇报提纲</p>
+            </div>
+
+            <div class="empty-state" id="outline-empty" style="display: none;">
+                <span class="empty-icon">📋</span>
+                <h3>暂无汇报提纲</h3>
+                <p>请先上传并解析一篇论文，然后生成汇报提纲</p>
+                <button class="primary-btn" onclick="showPage('uploadPage')">前往上传解析</button>
+            </div>
+
+            <div class="outline-content" id="outline-content" style="display: none;">
+                <div class="outline-grid">
+                    <div class="outline-card">
+                        <div class="outline-number">01</div>
+                        <div class="outline-content-card">
+                            <h3>为什么选择这篇论文</h3>
+                            <p>Transformer 是 NLP 领域的里程碑式论文，开创了预训练模型时代，值得深入学习和理解。</p>
+                        </div>
+                    </div>
+                    <div class="outline-card">
+                        <div class="outline-number">02</div>
+                        <div class="outline-content-card">
+                            <h3>研究背景</h3>
+                            <p>传统 RNN/CNN 在序列建模中的局限性，长距离依赖和并行计算的挑战。</p>
+                        </div>
+                    </div>
+                    <div class="outline-card">
+                        <div class="outline-number">03</div>
+                        <div class="outline-content-card">
+                            <h3>论文要解决的问题</h3>
+                            <p>如何在不依赖循环和卷积结构的情况下，高效建模序列依赖关系？</p>
+                        </div>
+                    </div>
+                    <div class="outline-card">
+                        <div class="outline-number">04</div>
+                        <div class="outline-content-card">
+                            <h3>核心方法</h3>
+                            <p>Transformer 架构、自注意力机制、多头注意力、位置编码、Encoder-Decoder 结构。</p>
+                        </div>
+                    </div>
+                    <div class="outline-card">
+                        <div class="outline-number">05</div>
+                        <div class="outline-content-card">
+                            <h3>实验与结果</h3>
+                            <p>WMT 2014 机器翻译任务实验，BLEU 分数对比，训练效率分析。</p>
+                        </div>
+                    </div>
+                    <div class="outline-card">
+                        <div class="outline-number">06</div>
+                        <div class="outline-content-card">
+                            <h3>创新点</h3>
+                            <p>纯注意力架构、多头机制、位置编码、并行计算优势。</p>
+                        </div>
+                    </div>
+                    <div class="outline-card">
+                        <div class="outline-number">07</div>
+                        <div class="outline-content-card">
+                            <h3>不足与思考</h3>
+                            <p>长文本处理效率、计算资源依赖、低资源任务表现。</p>
+                        </div>
+                    </div>
+                    <div class="outline-card">
+                        <div class="outline-number">08</div>
+                        <div class="outline-content-card">
+                            <h3>可以讨论的问题</h3>
+                            <p>Transformer 后续发展方向、稀疏注意力改进、垂直领域应用、与其他模型的结合。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="exportPage" class="page-section">
+            <div class="section-header">
+                <h1>导出中心</h1>
+                <p>将生成的学习资料导出为多种格式</p>
+            </div>
+
+            <div class="empty-state" id="export-empty" style="display: none;">
+                <span class="empty-icon">📥</span>
+                <h3>暂无导出内容</h3>
+                <p>请先上传并解析一篇论文，然后导出学习资料</p>
+                <button class="primary-btn" onclick="showPage('uploadPage')">前往上传解析</button>
+            </div>
+
+            <div class="export-content" id="export-content" style="display: none;">
+                <div class="file-summary">
+                    <span class="file-icon">📄</span>
+                    <div class="file-info">
+                        <h4>Attention_is_All_You_Need.pdf</h4>
+                        <p>已解析完成 | 15 pages | English</p>
+                    </div>
+                </div>
+
+                <div class="export-options">
+                    <div class="export-card" onclick="downloadMarkdownNotes()">
+                        <span class="export-icon">📓</span>
+                        <h3>Markdown 笔记</h3>
+                        <p>导出结构化学习笔记</p>
+                        <button class="export-btn"><span>📥</span> 下载</button>
+                    </div>
+
+                    <div class="export-card" onclick="copyNotes()">
+                        <span class="export-icon">📋</span>
+                        <h3>复制笔记</h3>
+                        <p>复制全部笔记内容到剪贴板</p>
+                        <button class="export-btn"><span>📋</span> 复制</button>
+                    </div>
+
+                    <div class="export-card" onclick="downloadFlashcards()">
+                        <span class="export-icon">🃏</span>
+                        <h3>复习卡片</h3>
+                        <p>导出所有问答式复习卡片</p>
+                        <button class="export-btn"><span>📥</span> 下载</button>
+                    </div>
+
+                    <div class="export-card" onclick="downloadOutline()">
+                        <span class="export-icon">📋</span>
+                        <h3>汇报提纲</h3>
+                        <p>导出文献汇报提纲</p>
+                        <button class="export-btn"><span>📥</span> 下载</button>
+                    </div>
+                </div>
+
+                <div class="export-tips">
+                    <h4>导出说明</h4>
+                    <ul>
+                        <li>所有导出内容均为 Markdown 格式，便于编辑和分享</li>
+                        <li>复习卡片包含问题、答案、来源章节和难度标签</li>
+                        <li>建议定期导出并备份学习资料</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="toast-message" id="toast-message" style="display: none;">
+        <span class="toast-icon">✅</span>
+        <span class="toast-text">操作成功</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
